@@ -173,18 +173,30 @@ lab:
 
 このタスクでは、Azure ストレージ アカウントをデプロイします。 その後、そのストレージ アカウントにログとメトリックを送信するようにコンテナーを構成します。 それにより、このリポジトリを Log Analytics またはその他のサード パーティの監視ソリューションで使用できるようになります。
 
-
-
 (事前準備) ※演習環境で Microsoft.insights を登録することで、手順10前後の「診断設定」を可能にします。
 
-Azure Portalの上のボタンから「Azure Cloud Shell」を起動します。
-「Azure Cloud Shell へようこそ」画面で「Bash」を選択します。
-「作業の開始」画面でサブスクリプションだけを選択して「適用」
-以下のコマンドを実行し、エラーがないことを確認した後、「Azure Cloud Shell」を閉じます。
+1. Azure Portal の画面上部にある **[Cloud Shell]** を選択します。
 
-```
-az provider register --namespace Microsoft.insights
-```
+1. 「Azure Cloud Shell へようこそ」画面で **[Bash]** を選択します。
+
+1. 「作業の開始」画面で **[ストレージ アカウントは不要]** を選択します。
+   サブスクリプションを選択し、**[適用]** を選択します。
+
+1. 以下のコマンドを実行し、リソース プロバイダーを登録します。
+
+   ```bash
+   az provider register --namespace Microsoft.Insights --wait
+   ```
+
+   > **注:** 登録が完了するまでに数分かかる場合があります。
+
+1. 以下のコマンドを実行し、登録状態が **Registered** であることを確認します。
+
+   ```bash
+   az provider show --namespace Microsoft.Insights --query registrationState --output tsv
+   ```
+
+1. 登録が完了したことを確認したら、Azure Cloud Shell を閉じます。
 
 上記事前準備の後、以下の手順を進めてください。
 
